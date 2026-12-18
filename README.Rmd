@@ -1,6 +1,6 @@
 ---
 title: "A Text Analysis of Public Comments for Two Types of Rules"
-output: html_document
+output: github_document
 ---
 
 
