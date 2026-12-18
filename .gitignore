@@ -1,0 +1,17 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+data_info/
+images_all/
+images_plots_co/
+images_plots_ma/
+images_plots_nj/
+images_plots_omb_rule/
+output_co/
+output_ma/
+output_nj/
+past_examples/
+output_general/
+*.bib
+*.Rproj

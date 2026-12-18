@@ -1,0 +1,18 @@
+##This script pulls in the comments received during the March 9th 1pm public hearing on the Massachusetts cumulative impacts rule.
+
+library(tidyverse)
+library(quanteda)
+library(qdapTools)
+library(officer)
+
+setwd(getActiveProject())
+
+
+ma_mar9_1_comments <- officer::read_docx("./data_info/ma_comments/ma_hearing_virtual_Mar92023_1pm.docx")
+
+content <- docx_summary(ma_mar9_1_comments)
+
+# Get just the plain text paragraphs
+ma_mar9_1_comments <- content$text
+
+ma_mar9_1_comments_corpus <- corpus(ma_mar9_1_comments)

@@ -1,0 +1,47 @@
+## This script creates pulls the text around chosen keywords, providing these keywords in context. 
+
+library(tidyverse)
+library(tidytext)
+library(quanteda)
+library(quanteda.textstats)
+
+
+##Run stopword scripts
+source("./r_scripts_general/999_stop_words.R")
+
+source("./r_scripts_general/999_remove_stop_words.R")
+
+## Pull in Single word frequency
+all_most_single_words <- read_csv("./output_ma/05_single_word_frequencies_ma.csv")
+
+## Run keywords in context
+key_words <- c("jobs", "harm", "zero", "sake", "like", "more", "no", "not", "fail", "trust", "upgrade", "upgrades", "grandfather", "grandfathered", "real", "world", "oil", "gas")
+
+## Use single word frequency? Loop through this.
+
+all_kwic <- data.frame(stringsAsFactors = FALSE)
+
+for(i in 1:length(all_corpuses)){
+  
+  keywords <- key_words #keywords <- filter(all_most_single_words, corp = all_corpuses[[i]]$corpus_name[1])
+  
+  toks_kwic <- tokens(all_corpuses[[i]], 
+                      remove_punct = TRUE, 
+                      remove_symbols = TRUE, 
+                      remove_numbers = TRUE,
+                      remove_url = TRUE,
+                      padding = TRUE)
+  
+  remove_stop_words(toks_kwic)
+  
+  toks_kwic <- toks_kwic[lengths(toks_kwic) > 0]
+  
+  object_kwic <- kwic(toks_kwic, keywords)
+  
+  object_kwic <- object_kwic %>%
+    mutate(corp = docvars(all_corpuses[[i]])$corpus_name[1])
+  
+  all_kwic <- bind_rows(all_kwic, object_kwic)
+}
+
+write_csv(all_kwic, "./output_ma/05_keywords_in_context_ma.csv")
